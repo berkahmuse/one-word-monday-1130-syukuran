@@ -14,6 +14,10 @@
 // spec — verified against round 34417676, whose published randomness
 // effac70a044222a89530376e9b61784deb1efd0ad685e9ce3f4ad1c611fd8624 equals
 // SHA-256 of that round's signature bytes.)
+// Independent verification confirmed for THIS round too: SHA-256 of the
+// quoted signature bytes equals the quoted randomness above, so the
+// randomness label is correct — the value is the true randomness,
+// not the signature.
 
 import { mkdirSync, writeFileSync } from "node:fs";
 
@@ -29,6 +33,9 @@ function assertValidEntry(word: string): void {
   }
   if (/\s/.test(word)) {
     throw new Error("entry must be a single word with no spaces");
+  }
+  if (/[\u0000-\u001F\u007F]/.test(word)) {
+    throw new Error("entry must not contain control characters");
   }
 }
 
